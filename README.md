@@ -10,6 +10,7 @@ A Secret Santa picker built with **Next.js**, **React**, and **Node.js**. Create
 - Rename saved draws while keeping their participant links and picks.
 - Give each participant a private link; participants do not need an account.
 - Prevent repeat picks and self-picks while keeping opened boxes unavailable to others.
+- Reveal each match with a cinematic gift opening, golden particles, confetti, and a personalized Secret Santa card; completed reveals remain available after refresh.
 - Switch between dark and light themes; the selected theme is remembered in the browser.
 - Read the homepage FAQ, where opening one answer closes the previously opened answer.
 

@@ -3,7 +3,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { FiVolume2, FiVolumeX } from 'react-icons/fi';
 import ThemeToggle from './ThemeToggle';
+import { useBackgroundMusic } from './BackgroundMusicProvider';
 import { GUEST_USERNAME_STORAGE_KEY } from '@/lib/client-auth';
 
 export default function SiteHeader({
@@ -12,6 +14,12 @@ export default function SiteHeader({
   onSignOut,
   checkAuth = false,
 }) {
+  const {
+    isMuted,
+    isPlaying,
+    label,
+    toggleMusic,
+  } = useBackgroundMusic();
   const [theme, setTheme] = useState('dark');
   const [sessionUsername, setSessionUsername] = useState('');
   const [isCheckingAuth, setIsCheckingAuth] = useState(checkAuth && !username);
@@ -89,6 +97,7 @@ export default function SiteHeader({
         <Link
           className="brand-mark-link"
           href="/"
+          data-analytics-label="home_logo"
           aria-label="Secret Santa home"
         >
           <Image
@@ -102,12 +111,12 @@ export default function SiteHeader({
           />
         </Link>
         <div className="brand-copy">
-          <Link className="brand-title-link" href="/">
+          <Link className="brand-title-link" href="/" data-analytics-label="home_title">
             Secret Santa
           </Link>
           <small className="brand-credit">
             by{' '}
-            <a href="https://alanbabychan.online" target="_blank" rel="noopener noreferrer">
+            <a href="https://alanbabychan.online" target="_blank" rel="noopener noreferrer" data-analytics-label="developer_credit_link">
               Alan Babychan
             </a>
           </small>
@@ -115,18 +124,44 @@ export default function SiteHeader({
       </div>
       <nav className="site-actions" aria-label="Main navigation">
         {!hideAuthLink && (activeUsername && onSignOut ? (
-          <button className="guest-nav-link" type="button" onClick={handleSignOut}>
+          <button className="guest-nav-link" type="button" onClick={handleSignOut} data-analytics-label="sign_out">
             Sign out
           </button>
         ) : (!isCheckingAuth || username) ? (
           <Link
             className="guest-nav-link"
             href={activeUsername ? '/dashboard' : '/signin'}
+            data-analytics-label={activeUsername ? 'open_dashboard' : 'open_sign_in'}
             aria-label={activeUsername ? 'Open dashboard' : 'Sign in or register'}
           >
-            {activeUsername || 'Sign in / Register'}
+            {activeUsername ? (
+              <>
+                <span className="guest-nav-label-desktop">{activeUsername}</span>
+                <span className="guest-nav-label-mobile">Account</span>
+              </>
+            ) : (
+              <>
+                <span className="guest-nav-label-desktop">Sign in / Register</span>
+                <span className="guest-nav-label-mobile">Sign in</span>
+              </>
+            )}
           </Link>
         ) : null)}
+        <button
+          className="music-toggle"
+          type="button"
+          data-analytics-label="background_music_toggle"
+          onClick={toggleMusic}
+          aria-label={label}
+          aria-pressed={isPlaying && !isMuted}
+          title={label}
+        >
+          {isPlaying && !isMuted ? (
+            <FiVolume2 aria-hidden="true" focusable="false" />
+          ) : (
+            <FiVolumeX aria-hidden="true" focusable="false" />
+          )}
+        </button>
         <ThemeToggle />
         {authError && <span className="site-auth-error" role="alert">{authError}</span>}
       </nav>

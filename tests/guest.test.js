@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { getBoxChoices, isSafeBoxChoice } from '../lib/gift-boxes.js';
-import { createGuestDraw, getGuestDrawSummary, listOwnedGuestDraws } from '../lib/guest-data.js';
+import {
+  createGuestDraw,
+  getGuestDrawSummary,
+  getGuestGiftNumber,
+  listOwnedGuestDraws,
+} from '../lib/guest-data.js';
 import {
   hashGuestPassword,
   isValidGuestPassword,
@@ -72,9 +77,24 @@ test('guest draws have isolated private links and one box per participant', () =
   assert.equal(summary.id, draw.id);
   assert.equal(summary.name, 'Guest draw');
   assert.equal(summary.participants.length, 3);
+  assert.deepEqual(
+    getBoxChoices(draw, draw.participants[0]).map((box) => box.number),
+    [1, 2, 3],
+  );
   assert.equal('boxes' in summary, false);
   assert.equal('recipientName' in summary.participants[0], false);
   assert.equal(getGuestDrawSummary({ ...draw, name: 'Family draw' }).name, 'Family draw');
+});
+
+test('completed guest picks retain their gift number from the persisted box id', () => {
+  const { draw } = createGuestDraw(['One', 'Two', 'Three'], 'https://guest.example');
+  const participant = draw.participants[0];
+  participant.hasPicked = true;
+  participant.boxId = draw.boxes[1].id;
+
+  assert.equal(getGuestGiftNumber(draw, participant), 2);
+  participant.boxId = 'missing-box';
+  assert.equal(getGuestGiftNumber(draw, participant), null);
 });
 
 test('guest draw reads require database configuration', async () => {

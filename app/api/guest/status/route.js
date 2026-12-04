@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getGuestParticipant, guestBoxChoices } from '@/lib/guest-data';
+import { getGuestGiftNumber, getGuestParticipant, guestBoxChoices } from '@/lib/guest-data';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -24,6 +24,7 @@ export async function GET(request) {
         status: 'picked',
         pickerName: participant.name,
         recipientName: participant.recipientName,
+        giftNumber: getGuestGiftNumber(draw, participant),
       });
     }
 

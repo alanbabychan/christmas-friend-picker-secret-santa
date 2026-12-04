@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import SiteHeader from '@/app/components/SiteHeader';
+import { trackAnalyticsEvent } from '@/app/components/Analytics';
 import { GUEST_USERNAME_STORAGE_KEY } from '@/lib/client-auth';
 
 export default function DashboardPage() {
@@ -92,6 +93,9 @@ export default function DashboardPage() {
       setMessage(result.message);
       setDraws((currentDraws) => [result.draw, ...currentDraws]);
       setNames('');
+      trackAnalyticsEvent('create_draw', {
+        participant_count: result.draw.participants.length,
+      });
     } catch {
       setMessage('');
       setError('Unable to connect to the server.');
@@ -104,6 +108,7 @@ export default function DashboardPage() {
     try {
       await navigator.clipboard.writeText(participant.url);
       setCopiedId(participant.id);
+      trackAnalyticsEvent('copy_participant_link');
       window.setTimeout(() => setCopiedId(''), 1600);
     } catch {
       setError('Could not copy the link. Select and copy it manually.');
@@ -188,7 +193,67 @@ export default function DashboardPage() {
     return (
       <main className="site-page">
         <SiteHeader />
-        <section className="page-content guest-content"><p>Loading your dashboard...</p></section>
+        <section
+          className="page-content guest-dashboard guest-content dashboard-skeleton"
+          role="status"
+          aria-busy="true"
+          aria-label="Loading your dashboard"
+        >
+          <header className="dashboard-header dashboard-welcome">
+            <div className="dashboard-skeleton-welcome">
+              <span className="dashboard-skeleton-block dashboard-skeleton-eyebrow" />
+              <span className="dashboard-skeleton-block dashboard-skeleton-title" />
+              <span className="dashboard-skeleton-block dashboard-skeleton-copy" />
+            </div>
+            <span className="dashboard-skeleton-block dashboard-skeleton-button" />
+          </header>
+
+          <section className="dashboard-stats" aria-hidden="true">
+            {Array.from({ length: 4 }, (_, index) => (
+              <article className="dashboard-stat-card" key={index}>
+                <span className="dashboard-skeleton-block dashboard-skeleton-stat-label" />
+                <span className="dashboard-skeleton-block dashboard-skeleton-stat-value" />
+              </article>
+            ))}
+          </section>
+
+          <div className="dashboard-workspace">
+            <section className="dashboard-panel create-draw-panel" aria-hidden="true">
+              <div className="dashboard-skeleton-intro">
+                <span className="dashboard-skeleton-block dashboard-skeleton-eyebrow" />
+                <span className="dashboard-skeleton-block dashboard-skeleton-section-title" />
+                <span className="dashboard-skeleton-block dashboard-skeleton-copy" />
+                <span className="dashboard-skeleton-block dashboard-skeleton-copy dashboard-skeleton-copy-short" />
+              </div>
+              <div className="dashboard-skeleton-form">
+                <span className="dashboard-skeleton-block dashboard-skeleton-form-label" />
+                <div className="dashboard-skeleton-controls">
+                  <span className="dashboard-skeleton-block dashboard-skeleton-textarea" />
+                  <span className="dashboard-skeleton-block dashboard-skeleton-submit" />
+                </div>
+              </div>
+            </section>
+
+            <section className="dashboard-panel saved-draws-panel" aria-hidden="true">
+              <div className="employee-heading">
+                <div className="dashboard-skeleton-saved-heading">
+                  <span className="dashboard-skeleton-block dashboard-skeleton-eyebrow" />
+                  <span className="dashboard-skeleton-block dashboard-skeleton-section-title" />
+                </div>
+                <span className="dashboard-skeleton-block dashboard-skeleton-count" />
+              </div>
+              <div className="saved-draw-list">
+                {Array.from({ length: 2 }, (_, index) => (
+                  <article className="saved-draw dashboard-skeleton-saved-draw" key={index}>
+                    <span className="dashboard-skeleton-block dashboard-skeleton-draw-title" />
+                    <span className="dashboard-skeleton-block dashboard-skeleton-draw-meta" />
+                    <span className="dashboard-skeleton-block dashboard-skeleton-disclosure" />
+                  </article>
+                ))}
+              </div>
+            </section>
+          </div>
+        </section>
       </main>
     );
   }
@@ -221,7 +286,7 @@ export default function DashboardPage() {
             <h1>Welcome back, {user.username}</h1>
             <p>Your draws and participant links are saved here, ready whenever you need them.</p>
           </div>
-          <button className="button-secondary" type="button" onClick={logout}>Sign out</button>
+          <button className="button-secondary" type="button" onClick={logout} data-analytics-label="dashboard_sign_out">Sign out</button>
         </header>
 
         <section className="dashboard-stats" aria-label="Draw statistics">
@@ -250,7 +315,7 @@ export default function DashboardPage() {
               <h2>Create a guest draw</h2>
               <p>Enter 2–100 unique participant names, one per line. Each person gets one private link.</p>
             </div>
-            <form className="create-draw-form" onSubmit={createDraw}>
+            <form className="create-draw-form" onSubmit={createDraw} data-analytics-label="create_guest_draw">
               <label htmlFor="guest-names">Participant names</label>
               <div className="create-draw-controls">
                 <textarea
@@ -259,7 +324,7 @@ export default function DashboardPage() {
                   onChange={(event) => setNames(event.target.value)}
                   required
                 />
-                <button type="submit" disabled={isSubmitting}>
+                <button type="submit" disabled={isSubmitting} data-analytics-label="create_guest_draw_button">
                   {isSubmitting ? 'Creating draw...' : 'Create guest draw'}
                 </button>
               </div>
@@ -288,11 +353,13 @@ export default function DashboardPage() {
                         {renamingDrawId === draw.id ? (
                           <form
                             className="rename-draw-form"
+                            data-analytics-label="rename_draw"
                             onSubmit={(event) => renameDraw(event, draw)}
                           >
                             <input
                               aria-label="Draw name"
                               autoFocus
+                              data-analytics-label="draw_name_field"
                               maxLength={60}
                               onChange={(event) => setDrawNameDraft(event.target.value)}
                               placeholder="Enter draw name"
@@ -306,6 +373,7 @@ export default function DashboardPage() {
                               type="button"
                               onClick={cancelRenameDraw}
                               disabled={savingRenameId === draw.id}
+                              data-analytics-label="cancel_rename_draw"
                             >
                               Cancel
                             </button>
@@ -325,6 +393,7 @@ export default function DashboardPage() {
                           type="button"
                           onClick={() => startRenameDraw(draw)}
                           disabled={Boolean(savingRenameId || deletingDrawId)}
+                          data-analytics-label="start_rename_draw"
                         >
                           Rename
                         </button>
@@ -334,12 +403,13 @@ export default function DashboardPage() {
                         type="button"
                         onClick={() => deleteDraw(draw)}
                         disabled={Boolean(deletingDrawId || savingRenameId)}
+                        data-analytics-label="delete_draw"
                       >
                         {deletingDrawId === draw.id ? 'Deleting...' : 'Delete draw'}
                       </button>
                     </div>
                     <details className="participants-disclosure">
-                      <summary>
+                      <summary data-analytics-label="participant_links_disclosure">
                         <span>Participant links</span>
                         <span className="disclosure-count">{draw.participants.length}</span>
                       </summary>
@@ -351,7 +421,7 @@ export default function DashboardPage() {
                               <span className={`pick-status${participant.hasPicked ? ' is-picked' : ''}`}>
                                 {participant.hasPicked ? 'Picked' : 'Not picked'}
                               </span>
-                              <a href={participant.url} target="_blank" rel="noreferrer" title={participant.url}>
+                              <a href={participant.url} target="_blank" rel="noreferrer" title={participant.url} data-analytics-label="open_participant_link">
                                 Open private link
                               </a>
                             </div>
@@ -359,6 +429,7 @@ export default function DashboardPage() {
                               className="copy-button"
                               type="button"
                               onClick={() => copyLink(participant)}
+                              data-analytics-label="copy_participant_link"
                             >
                               {copiedId === participant.id ? 'Copied' : 'Copy link'}
                             </button>

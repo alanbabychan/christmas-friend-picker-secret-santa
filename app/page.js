@@ -16,7 +16,7 @@ export default function HomePage() {
             person discover their Christmas friend.
           </p>
           <div className="hero-actions">
-            <Link className="hero-primary-action" href="/register">
+            <Link className="hero-primary-action" href="/register" data-analytics-label="create_gift_box">
               Create Gift Box <span aria-hidden="true"></span>
             </Link>
           </div>
@@ -71,7 +71,7 @@ One name, one surprise, and one little secret waiting to make someone's holiday 
             <p className="eyebrow">READY WHEN YOU ARE</p>
             <h3>Bring a little more magic to your gift exchange.</h3>
           </div>
-          <Link className="hero-primary-action" href="/register">
+          <Link className="hero-primary-action" href="/register" data-analytics-label="start_draw">
             Start your draw <span aria-hidden="true">→</span>
           </Link>
         </div>
@@ -85,7 +85,7 @@ One name, one surprise, and one little secret waiting to make someone's holiday 
         </div>
         <div className="faq-list">
           <details className="faq-item" name="homepage-faq">
-            <summary>
+            <summary data-analytics-label="faq_question">
               How do I create a draw?
               <span aria-hidden="true">+</span>
             </summary>
@@ -94,14 +94,14 @@ One name, one surprise, and one little secret waiting to make someone's holiday 
             </p>
           </details>
           <details className="faq-item" name="homepage-faq">
-            <summary>
+            <summary data-analytics-label="faq_question">
               How many people can join a draw?
               <span aria-hidden="true">+</span>
             </summary>
             <p>You can add 2–100 unique participants to a draw.</p>
           </details>
           <details className="faq-item" name="homepage-faq">
-            <summary>
+            <summary data-analytics-label="faq_question">
               Do participants need an account?
               <span aria-hidden="true">+</span>
             </summary>
@@ -110,7 +110,7 @@ One name, one surprise, and one little secret waiting to make someone's holiday 
             </p>
           </details>
           <details className="faq-item" name="homepage-faq">
-            <summary>
+            <summary data-analytics-label="faq_question">
               Can someone pick more than once or choose themselves?
               <span aria-hidden="true">+</span>
             </summary>
@@ -120,14 +120,14 @@ One name, one surprise, and one little secret waiting to make someone's holiday 
             </p>
           </details>
           <details className="faq-item" name="homepage-faq">
-            <summary>
+            <summary data-analytics-label="faq_question">
               Where can I find participant links later?
               <span aria-hidden="true">+</span>
             </summary>
             <p>You can find your saved draws and participant links in your account dashboard.</p>
           </details>
           <details className="faq-item" name="homepage-faq">
-            <summary>
+            <summary data-analytics-label="faq_question">
               What happens after a gift box is opened?
               <span aria-hidden="true">+</span>
             </summary>
@@ -154,6 +154,7 @@ One name, one surprise, and one little secret waiting to make someone's holiday 
               href="https://github.com/alanbabychan/christmas-friend-picker-secret-santa"
               target="_blank"
               rel="noopener noreferrer"
+              data-analytics-label="explore_project"
             >
               Explore the project <span aria-hidden="true">↗</span>
             </a>
@@ -205,6 +206,7 @@ One name, one surprise, and one little secret waiting to make someone's holiday 
               <span aria-hidden="true">|</span>
               <span>Jerin Johnson</span>
             </p>
+            <p className="community-credit-team">And to all Team Members. </p>
           </div>
           <div className="community-signoff">
             <p>Let&apos;s build, collaborate, and spread the Christmas spirit together!</p>

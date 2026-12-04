@@ -26,6 +26,7 @@ export default function ThemeToggle() {
     <button
       className="theme-toggle"
       type="button"
+      data-analytics-label="theme_toggle"
       onClick={toggleTheme}
       aria-pressed={theme === 'dark'}
       aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}

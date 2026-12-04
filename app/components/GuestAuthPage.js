@@ -51,7 +51,7 @@ export default function GuestAuthPage({ mode }) {
         <p>
           Save your draws and return anytime to retrieve participant links.
         </p>
-        <form onSubmit={submitAuth}>
+        <form onSubmit={submitAuth} data-analytics-label={isRegister ? 'create_account' : 'sign_in'}>
           <label htmlFor="account-username">Preferred username</label>
           <input
             id="account-username"
@@ -83,7 +83,11 @@ export default function GuestAuthPage({ mode }) {
             </p>
           )}
           {error && <p className="form-error" role="alert">{error}</p>}
-          <button type="submit" disabled={isSubmitting}>
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            data-analytics-label={isRegister ? 'create_account_button' : 'sign_in_button'}
+          >
             {isSubmitting
               ? (isRegister ? 'Creating account...' : 'Signing in...')
               : (isRegister ? 'Create account' : 'Sign in')}
