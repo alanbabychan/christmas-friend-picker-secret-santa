@@ -1724,6 +1724,13 @@ textarea {
   text-transform: uppercase;
 }
 
+.experience-eyebrow-star {
+  display: inline-block;
+  margin: 0 0.3em;
+  font-size: 0.8em;
+  vertical-align: 0.1em;
+}
+
 .secret-reveal-heading .experience-eyebrow {
   margin-bottom: 12px;
   font-size: 0.8125rem;
@@ -1756,6 +1763,11 @@ textarea {
   line-height: 1.7;
   font-weight: 500;
   overflow-wrap: anywhere;
+}
+
+.pick-selection-name {
+  color: var(--brand-accent);
+  font-weight: 800;
 }
 
 .pick-selection-copy.is-error,
@@ -2149,6 +2161,31 @@ textarea {
 .pick-selection-error {
   margin: 24px auto 0;
   font-weight: 700;
+}
+
+@media (min-width: 1000px) and (max-height: 800px) {
+  .pick-page {
+    padding-top: 8px;
+    padding-bottom: 16px;
+  }
+
+  .pick-page > .site-header {
+    min-height: 72px;
+    margin-bottom: 16px;
+  }
+
+  .pick-experience:not(.is-invalid):not(.is-revealed) {
+    padding-top: 34px;
+    padding-bottom: 34px;
+  }
+
+  .pick-selection-heading {
+    margin-bottom: 24px;
+  }
+
+  .gift-toolbar {
+    margin-bottom: 12px;
+  }
 }
 
 .secret-reveal {

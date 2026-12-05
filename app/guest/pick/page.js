@@ -26,6 +26,7 @@ export default function PickPage() {
   const [isReady, setIsReady] = useState(false);
   const [isInvalidLink, setIsInvalidLink] = useState(false);
   const [isPickingBox, setIsPickingBox] = useState('');
+  const [isShuffling, setIsShuffling] = useState(false);
   const [isRevealed, setIsRevealed] = useState(false);
   const [isCelebrating, setIsCelebrating] = useState(false);
   const [openedGiftNumber, setOpenedGiftNumber] = useState(null);
@@ -193,34 +194,38 @@ export default function PickPage() {
   const availableGiftCount = boxes.filter((box) => box.available).length;
   const hasAvailableBoxes = availableGiftCount > 0;
 
-  function shuffleBoxes() {
-    if (isPickingBox || availableGiftCount < 2) return;
-    trackAnalyticsEvent('shuffle_gifts');
-    setShuffleCount((count) => count + 1);
+  async function shuffleBoxes() {
+    if (isPickingBox || isShuffling || !isReady || availableGiftCount < 2) return;
+    setIsShuffling(true);
 
-    setBoxes((currentBoxes) => {
-      const availableBoxes = currentBoxes.filter((box) => box.available);
-      const shuffledAvailableBoxes = [...availableBoxes];
-      for (let index = shuffledAvailableBoxes.length - 1; index > 0; index -= 1) {
-        const randomIndex = Math.floor(Math.random() * (index + 1));
-        [shuffledAvailableBoxes[index], shuffledAvailableBoxes[randomIndex]] = [
-          shuffledAvailableBoxes[randomIndex],
-          shuffledAvailableBoxes[index],
-        ];
+    try {
+      const response = await fetch('/api/guest/shuffle', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ drawId, id }),
+      });
+      const data = await response.json();
+
+      if (!response.ok) {
+        const latestStatus = await checkStatus(id, drawId);
+        if (latestStatus?.status === 'ready') {
+          setMessage(data.error || 'Could not shuffle the gift boxes. Please try again.');
+        }
+        return;
       }
 
-      if (shuffledAvailableBoxes.every((box, index) => box.id === availableBoxes[index].id)) {
-        [shuffledAvailableBoxes[0], shuffledAvailableBoxes[1]] = [
-          shuffledAvailableBoxes[1],
-          shuffledAvailableBoxes[0],
-        ];
+      if (!Array.isArray(data.boxes)) {
+        throw new Error('The server returned an invalid gift-box list.');
       }
 
-      let nextAvailableIndex = 0;
-      return currentBoxes.map((box) =>
-        box.available ? shuffledAvailableBoxes[nextAvailableIndex++] : box,
-      );
-    });
+      trackAnalyticsEvent('shuffle_gifts');
+      setShuffleCount((count) => count + 1);
+      setBoxes(data.boxes);
+    } catch {
+      setMessage('Could not shuffle the gift boxes. Check your connection and try again.');
+    } finally {
+      setIsShuffling(false);
+    }
   }
 
   return (
@@ -294,7 +299,11 @@ export default function PickPage() {
                 ) : (
                   <>
                     <header className="pick-selection-heading">
-                      <p className="experience-eyebrow">CHRISTMAS FRIEND PICKER</p>
+                      <p className="experience-eyebrow">
+                        <span className="experience-eyebrow-star" aria-hidden="true">✦</span>
+                        {' '}SECRET SANTA{' '}
+                        <span className="experience-eyebrow-star" aria-hidden="true">✦</span>
+                      </p>
                       <h1>{isReady ? 'Choose your gift' : greeting}</h1>
                       <p
                         className={`pick-selection-copy${!isReady && message ? ' is-error' : ''}`}
@@ -302,7 +311,11 @@ export default function PickPage() {
                         aria-live={isReady ? 'polite' : undefined}
                       >
                         {isReady && message !== OWN_GIFT_RESHUFFLE_MESSAGE
-                          ? `${greeting} ${message}`
+                          ? (
+                            <>
+                              Hello, <strong className="pick-selection-name">{pickerName}</strong>! {message}
+                            </>
+                          )
                           : message}
                       </p>
                     </header>
@@ -317,8 +330,8 @@ export default function PickPage() {
                           type="button"
                           onClick={shuffleBoxes}
                           data-analytics-label="shuffle_gifts"
-                          disabled={Boolean(isPickingBox) || availableGiftCount < 2}
-                          aria-label="Shuffle available gift positions"
+                          disabled={Boolean(isPickingBox) || isShuffling || availableGiftCount < 2}
+                          aria-label={isShuffling ? 'Shuffling gift boxes' : 'Shuffle available gift positions'}
                           whileHover={!shouldReduceMotion ? { y: -2 } : undefined}
                           whileTap={!shouldReduceMotion ? { scale: 0.97 } : undefined}
                         >
@@ -329,7 +342,7 @@ export default function PickPage() {
                           >
                             ↻
                           </motion.span>
-                          Shuffle gifts
+                          {isShuffling ? 'Shuffling...' : 'Shuffle gifts'}
                         </motion.button>
                       </div>
                     )}
@@ -347,7 +360,7 @@ export default function PickPage() {
                               key={box.id}
                               box={box}
                               isOpening={isPickingBox === box.id}
-                              isBusy={Boolean(isPickingBox)}
+                              isBusy={Boolean(isPickingBox) || isShuffling}
                               onOpen={(selectedBox) => openBox(selectedBox.id, selectedBox.number)}
                               shouldReduceMotion={shouldReduceMotion}
                             />

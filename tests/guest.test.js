@@ -6,6 +6,7 @@ import {
   getGuestDrawSummary,
   getGuestGiftNumber,
   listOwnedGuestDraws,
+  shuffleGuestBoxPositions,
 } from '../lib/guest-data.js';
 import {
   hashGuestPassword,
@@ -95,6 +96,34 @@ test('completed guest picks retain their gift number from the persisted box id',
   assert.equal(getGuestGiftNumber(draw, participant), 2);
   participant.boxId = 'missing-box';
   assert.equal(getGuestGiftNumber(draw, participant), null);
+});
+
+test('shuffling guest boxes keeps gift numbers in order and opened boxes in place', () => {
+  const draw = {
+    participants: [{ id: 'a', name: 'A', hasPicked: false }],
+    boxes: [
+      { id: 'box-1', recipientName: 'A', opened: false },
+      { id: 'box-2', recipientName: 'B', opened: true },
+      { id: 'box-3', recipientName: 'C', opened: false },
+      { id: 'box-4', recipientName: 'D', opened: false },
+    ],
+  };
+  const participant = draw.participants[0];
+  const originalUnopenedIds = draw.boxes.filter((box) => !box.opened).map((box) => box.id);
+
+  assert.equal(shuffleGuestBoxPositions(draw, participant), true);
+
+  const shuffledUnopenedIds = draw.boxes.filter((box) => !box.opened).map((box) => box.id);
+  assert.notDeepEqual(shuffledUnopenedIds, originalUnopenedIds);
+  assert.equal(draw.boxes[1].id, 'box-2');
+  assert.deepEqual(
+    getBoxChoices(draw, participant).map((box) => box.number),
+    [1, 2, 3, 4],
+  );
+  assert.equal(
+    getGuestGiftNumber(draw, { ...participant, hasPicked: true, boxId: draw.boxes[2].id }),
+    3,
+  );
 });
 
 test('guest draw reads require database configuration', async () => {
