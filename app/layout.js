@@ -3,19 +3,31 @@ import BackgroundMusicProvider from '@/app/components/BackgroundMusicProvider';
 import Analytics from '@/app/components/Analytics';
 import Snowfall from '@/app/components/Snowfall';
 import SiteFooter from '@/app/components/SiteFooter';
+import { SITE_URL } from '@/lib/site-config';
 
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 const clarityProjectId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
 
 export const metadata = {
-  metadataBase: new URL('https://secretsanta.alanbabychan.online'),
+  metadataBase: new URL(SITE_URL),
   title: 'Secret Santa',
-  description: 'One box. One friend. A little Christmas magic',
+  description: 'One box. One friend. A little Christmas magic.',
   applicationName: 'Secret Santa',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   openGraph: {
     title: 'Secret Santa | Christmas Friend Picker',
     description: 'One box. One friend. A little Christmas magic.',
-    url: 'https://secretsanta.alanbabychan.online',
+    url: SITE_URL,
     siteName: 'Secret Santa',
     images: [
       {
