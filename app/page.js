@@ -17,7 +17,7 @@ export default function HomePage() {
           </p>
           <div className="hero-actions">
             <Link className="hero-primary-action" href="/register" data-analytics-label="create_gift_box">
-              Create Gift Box <span aria-hidden="true"></span>
+              Create and Share Gift Boxes<span aria-hidden="true"></span>
             </Link>
           </div>
           <p className="hero-note">Save your draws and return anytime to retrieve participant links.</p>

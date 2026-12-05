@@ -138,7 +138,7 @@ textarea {
 
 .home-page {
   flex: 1;
-  padding: 16px 28px 64px;
+  padding: 0 28px 64px;
   background:
     radial-gradient(ellipse at 82% 18%, var(--home-glow), transparent 32%),
     radial-gradient(ellipse at 5% 2%, var(--home-highlight), transparent 35%),
@@ -148,7 +148,7 @@ textarea {
 .site-header {
   display: flex;
   width: min(1120px, 100%);
-  min-height: 64px;
+  min-height: 80px;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
@@ -163,42 +163,48 @@ textarea {
 .brand-lockup {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
 }
 
 .brand-mark-link {
   display: block;
-  flex: 0 0 58px;
+  flex: 0 0 56px;
   line-height: 0;
 }
 
 .brand-icon {
   display: block;
-  width: 58px;
-  height: 58px;
-  flex: 0 0 58px;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
   object-fit: contain;
 }
 
 .brand-copy {
   display: flex;
+  width: max-content;
   flex-direction: column;
-  gap: 3px;
+  gap: 0;
 }
 
 .brand-title-link {
   color: var(--navy);
-  font-size: 0.96rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
   line-height: 1.2;
   text-decoration: none;
 }
 
 .brand-credit {
-  margin: 0;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  margin: -3px 0 0;
   color: var(--muted-blue);
-  font-size: 0.75rem;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   line-height: 1.2;
 }
 
@@ -369,6 +375,17 @@ textarea {
   align-items: center;
   gap: clamp(32px, 6vw, 88px);
   padding: 24px 0 32px;
+}
+
+@media (min-width: 901px) {
+  .home-page .site-header {
+    min-height: 72px;
+    margin-bottom: 10px;
+  }
+
+  .home-hero {
+    padding-top: 8px;
+  }
 }
 
 .hero-copy {
@@ -2375,34 +2392,43 @@ textarea {
   }
 
   .site-header {
+    min-height: 64px;
+  }
+
+  .site-header {
     gap: 8px;
     margin-bottom: 16px;
   }
 
   .brand-lockup {
     min-width: 0;
-    gap: 7px;
+    gap: 10px;
   }
 
   .brand-mark-link,
   .brand-icon {
-    width: 44px;
-    height: 44px;
-    flex-basis: 44px;
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
   }
 
   .brand-title-link {
-    font-size: 0.88rem;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0;
   }
 
   .brand-credit {
-    display: block;
-    font-size: 0.58rem;
-    line-height: 1;
+    display: flex;
+    margin-top: -2px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.15;
   }
 
   .brand-copy {
-    gap: 2px;
+    gap: 0;
   }
 
   .site-actions {
@@ -2746,22 +2772,22 @@ textarea {
   .brand-lockup {
     min-width: 0;
     flex: 0 1 auto;
-    gap: 5px;
+    gap: 10px;
   }
 
   .brand-mark-link,
   .brand-icon {
-    width: 44px;
-    height: 44px;
-    flex-basis: 44px;
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
   }
 
   .brand-title-link {
-    font-size: 0.82rem;
+    font-size: 16px;
   }
 
   .brand-credit {
-    font-size: 0.62rem;
+    font-size: 10px;
   }
 
   .site-actions {
@@ -2815,35 +2841,28 @@ textarea {
     padding-left: 12px;
   }
 
-  .brand-mark-link,
-  .brand-icon {
-    width: 50px;
-    height: 50px;
-    flex-basis: 50px;
-  }
-
   .brand-lockup {
-    gap: 3px;
+    gap: 10px;
   }
 
   .brand-mark-link,
   .brand-icon {
-    width: 38px;
-    height: 38px;
-    flex-basis: 38px;
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
   }
 
   .brand-title-link {
-    font-size: 0.72rem;
+    font-size: 16px;
   }
 
   .brand-credit {
-    display: block;
-    font-size: 0.52rem;
+    display: flex;
+    font-size: 10px;
   }
 
   .site-header {
-    gap: 3px;
+    gap: 8px;
   }
 
   .site-actions {
