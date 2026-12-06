@@ -816,17 +816,26 @@ textarea {
 
 .site-footer {
   display: flex;
-  min-height: 76px;
-  flex-wrap: wrap;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
-  gap: 6px 22px;
-  padding: 18px 22px;
+  min-height: 76px;
+  width: 100%;
+  box-sizing: border-box;
+  gap: clamp(4px, 1.5vw, 22px);
+  padding: 18px clamp(4px, 1.5vw, 22px);
   border-top: 1px solid var(--border);
   background: var(--surface);
   color: var(--muted-blue);
-  font-size: 0.85rem;
+  font-size: clamp(0.5rem, 2.5vw, 0.85rem);
   text-align: center;
+  white-space: nowrap;
+}
+
+.site-footer > span {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .site-footer a {
@@ -834,6 +843,7 @@ textarea {
   font-weight: 700;
   text-decoration-color: var(--brand-accent);
   text-underline-offset: 3px;
+  white-space: nowrap;
 }
 
 .site-footer a:hover {
@@ -842,7 +852,7 @@ textarea {
 
 .site-footer-credit::before {
   content: '|';
-  margin-right: 22px;
+  margin-right: clamp(4px, 1.5vw, 22px);
   color: var(--brand-accent);
   font-weight: 700;
 }
