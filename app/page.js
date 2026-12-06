@@ -197,16 +197,6 @@ One name, one surprise, and one little secret waiting to make someone's holiday 
             <p className="eyebrow">WITH THANKS</p>
             <h3>Credits &amp; Acknowledgements</h3>
             <p>Special thanks to everyone who contributed ideas to bringing this project to life.</p>
-            <p className="community-credit-names">
-              <span>Hashim Mohamedkutty</span>
-              <span aria-hidden="true">|</span>
-              <span>Manu R R</span>
-              <span aria-hidden="true">|</span>
-              <span>Ashwathy Mangalassery</span>
-              <span aria-hidden="true">|</span>
-              <span>Jerin Johnson</span>
-            </p>
-            <p className="community-credit-team">And to all Team Members. </p>
           </div>
           <div className="community-signoff">
             <p>Let&apos;s build, collaborate, and spread the Christmas spirit together!</p>
