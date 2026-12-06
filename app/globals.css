@@ -857,6 +857,22 @@ textarea {
   font-weight: 700;
 }
 
+.site-footer {
+  min-height: 60px;
+  padding: 14px clamp(4px, 1.5vw, 22px);
+  line-height: 1.5;
+}
+
+.site-footer-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+}
+
+.site-footer-credit::before {
+  margin-right: clamp(2px, 1vw, 16px);
+}
+
 .page-content {
   width: min(100%, 840px);
   margin: 0 auto;
