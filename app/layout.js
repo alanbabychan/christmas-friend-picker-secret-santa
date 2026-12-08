@@ -31,9 +31,10 @@ export const metadata = {
     siteName: 'Secret Santa',
     images: [
       {
-        url: '/cozy-winter-village.png',
-        width: 1672,
-        height: 941,
+        url: '/cozy-winter-village-preview.jpg',
+        type: 'image/jpeg',
+        width: 1200,
+        height: 675,
         alt: 'Secret Santa Christmas Friend Picker',
       },
     ],
@@ -43,7 +44,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Secret Santa | Christmas Friend Picker',
     description: 'One box. One friend. A little Christmas magic.',
-    images: ['/cozy-winter-village.png'],
+    images: ['/cozy-winter-village-preview.jpg'],
   },
 };
 
