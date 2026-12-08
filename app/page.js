@@ -31,7 +31,7 @@ One name, one surprise, and one little secret waiting to make someone's holiday 
         <div className="hero-visual">
           <Image
             className="hero-illustration"
-            src="/cozy-winter-village.png"
+            src="/cozy-winter-village-preview.jpg"
             alt="Santa holding a glowing gift beside Secret Santa Christmas Friend Picker branding"
             fill
             sizes="(max-width: 900px) 100vw, 48vw"
