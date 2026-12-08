@@ -8,6 +8,9 @@ export const metadata = {
   openGraph: {
     title: 'Your Personal Secret Santa Link',
     description: 'One box. One friend. A little Christmas magic.',
+    url: '/guest/pick',
+    siteName: 'Secret Santa',
+    type: 'website',
     images: [
       {
         url: '/secret-santa-invitation-link.png',
