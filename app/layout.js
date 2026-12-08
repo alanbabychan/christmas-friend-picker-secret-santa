@@ -10,7 +10,7 @@ const clarityProjectId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Secret Santa',
+  title: 'Secret Santa | Christmas Friend Picker',
   description: 'One box. One friend. A little Christmas magic.',
   applicationName: 'Secret Santa',
   robots: {
